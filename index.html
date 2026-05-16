@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="guide-version" content="2026.05">
+    <title>온톨로지 & 지식 그래프 스터디</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="common/base.css">
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4L031NBC3Z"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4L031NBC3Z');
+    </script>
+</head>
+<body>
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">
+                <span class="nav-logo-icon">O</span>
+                <span>Ontology & KG</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#what" class="nav-link">개념</a>
+                <a href="#spectrum" class="nav-link">스펙트럼</a>
+                <a href="#triple" class="nav-link">트리플</a>
+                <a href="#graphrag" class="nav-link">GraphRAG</a>
+                <a href="#tools" class="nav-link">도구</a>
+                <a href="#practice" class="nav-link">실전</a>
+            </div>
+            <a href="en/" class="lang-toggle" title="Read in English">EN</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+            <div class="hero-glow hero-glow-1"></div>
+            <div class="hero-glow hero-glow-2"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">Study Material</div>
+            <h1 class="hero-title">
+                온톨로지 &<br>
+                <span class="hero-gradient">지식 그래프</span>
+            </h1>
+            <p class="hero-subtitle">
+                데이터 구조화의 끝판왕<br>
+                AI가 "이해"하는 데이터를 만드는 법
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">4단계</span>
+                    <span class="hero-stat-label">온톨로지 스펙트럼</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">3.4x</span>
+                    <span class="hero-stat-label">KG 기반 LLM 정확도 향상</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">86%</span>
+                    <span class="hero-stat-label">GraphRAG 멀티홉 정확도</span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a href="#what" class="btn btn-primary">개념부터 보기</a>
+                <a href="#graphrag" class="btn btn-secondary">GraphRAG 먼저</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="hero-scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- What Section -->
+    <section class="section" id="what">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Concepts</span>
+                <h2 class="section-title">온톨로지와 지식 그래프란?</h2>
+                <p class="section-desc">데이터에 "의미"를 부여하는 두 가지 핵심 개념</p>
+            </div>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <div class="concept-icon">O</div>
+                    <h4>온톨로지 (Ontology)</h4>
+                    <p>도메인의 <strong>개념과 관계를 형식적으로 정의한 체계</strong>. "고객은 주문을 하고, 주문은 제품을 포함하고, 제품은 카테고리에 속한다"를 기계가 이해할 수 있는 형태로 표현한다. 온톨로지는 <strong>스키마</strong>다 — 실제 데이터가 아니라 데이터의 구조와 규칙을 정의한다.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">K</div>
+                    <h4>지식 그래프 (Knowledge Graph)</h4>
+                    <p>온톨로지를 기반으로 <strong>실제 데이터를 노드와 엣지로 연결한 그래프 구조</strong>. 온톨로지가 "고객은 주문을 한다"라는 규칙이면, 지식 그래프는 "김철수가 주문#1234를 했다"라는 실제 사실이다. 지식 그래프는 <strong>인스턴스 데이터</strong>다.</p>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <strong>쉽게 말하면:</strong> 온톨로지는 빈 엑셀의 열 제목(스키마)이고, 지식 그래프는 그 엑셀에 채워진 실제 데이터다. 하지만 엑셀과 달리 행과 열이 아니라 <strong>그래프</strong>(노드와 엣지)로 표현되기 때문에 복잡한 관계를 자연스럽게 표현할 수 있다.
+            </div>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <div class="concept-icon">≠</div>
+                    <h4>관계형 DB와 뭐가 다른가?</h4>
+                    <p>관계형 DB는 <strong>테이블과 JOIN</strong>으로 관계를 표현한다. 관계가 깊어지면 JOIN이 복잡해지고 성능이 떨어진다. 지식 그래프는 관계 자체를 일급 시민으로 저장하기 때문에, "3단계 떨어진 관계"를 찾는 것이 자연스럽고 빠르다. AI가 "김철수의 동료가 구매한 제품의 카테고리"를 찾아야 할 때, JOIN 5개보다 그래프 순회가 빠르다.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">∴</div>
+                    <h4>왜 AI에 중요한가?</h4>
+                    <p><a href="https://agentmarketcap.ai/blog/2026/04/07/graph-rag-vs-vector-rag-agent-memory-neo4j-pgvector" target="_blank" style="color:var(--accent)">벤치마크</a>에 따르면, 지식 그래프 없이 LLM을 사용하면 정확도 16.7%, 지식 그래프를 연결하면 56.2% — <strong>3.4배 향상</strong>. 엔티티가 10개 이상인 복잡한 질문에서는 벡터 검색 정확도가 0%로 떨어지지만, 지식 그래프 기반은 70% 이상을 유지한다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spectrum Section -->
+    <section class="section section-dark" id="spectrum">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Spectrum</span>
+                <h2 class="section-title">온톨로지 스펙트럼: 단순에서 복잡으로</h2>
+                <p class="section-desc">처음부터 OWL을 만들 필요는 없다 — 단계적으로 깊이를 더한다</p>
+            </div>
+
+            <div class="spectrum-track">
+                <div class="spectrum-level spectrum-l1">
+                    <h4>Glossary</h4>
+                    <p>단어와 정의만 있는 목록</p>
+                    <span class="spectrum-tag">시작점</span>
+                </div>
+                <div class="spectrum-level spectrum-l2">
+                    <h4>Taxonomy</h4>
+                    <p>계층 구조 (is-a 관계). 예: 동물 &gt; 포유류 &gt; 개</p>
+                    <span class="spectrum-tag">분류</span>
+                </div>
+                <div class="spectrum-level spectrum-l3">
+                    <h4>Thesaurus</h4>
+                    <p>동의어, 관련어, 상위어/하위어</p>
+                    <span class="spectrum-tag">관계</span>
+                </div>
+                <div class="spectrum-level spectrum-l4">
+                    <h4>Ontology</h4>
+                    <p>속성, 제약, 논리 규칙, 추론 가능</p>
+                    <span class="spectrum-tag">추론</span>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <strong>실전 가이드:</strong> <a href="https://medium.com/@aiwithakashgoyal/beyond-simple-extraction-how-production-grade-ontologies-transform-graphrag-from-prototype-to-333742fa41a6" target="_blank" style="color:var(--accent)">프로덕션 경험</a>에 따르면, 노드 타입 3~7개, 관계 타입 5~15개가 최적이다. 5개 클래스 + 10개 속성의 단순한 온톨로지가, 50개 클래스의 깊은 상속 구조보다 더 정확하게 추출된다. 복잡할수록 좋은 게 아니다.
+            </div>
+        </div>
+    </section>
+
+    <!-- Triple Section -->
+    <section class="section" id="triple">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Building Blocks</span>
+                <h2 class="section-title">트리플: 지식 그래프의 기본 단위</h2>
+                <p class="section-desc">모든 지식 그래프는 주어-술어-목적어 트리플로 구성된다</p>
+            </div>
+
+            <div class="triple-card">
+                <div class="triple-row">
+                    <div class="triple-node triple-subject">김철수 (Subject)</div>
+                    <div class="triple-arrow">→</div>
+                    <div class="triple-node triple-predicate">주문했다 (Predicate)</div>
+                    <div class="triple-arrow">→</div>
+                    <div class="triple-node triple-object">주문#1234 (Object)</div>
+                </div>
+                <div class="triple-caption">주어(누가) → 술어(무엇을 했다) → 목적어(무엇에 대해)</div>
+            </div>
+
+            <div class="triple-card">
+                <div class="triple-row">
+                    <div class="triple-node triple-subject">주문#1234</div>
+                    <div class="triple-arrow">→</div>
+                    <div class="triple-node triple-predicate">포함한다</div>
+                    <div class="triple-arrow">→</div>
+                    <div class="triple-node triple-object">MacBook Pro</div>
+                </div>
+                <div class="triple-row" style="margin-top:12px">
+                    <div class="triple-node triple-subject">MacBook Pro</div>
+                    <div class="triple-arrow">→</div>
+                    <div class="triple-node triple-predicate">속한다</div>
+                    <div class="triple-arrow">→</div>
+                    <div class="triple-node triple-object">노트북 카테고리</div>
+                </div>
+                <div class="triple-caption">트리플을 연결하면 그래프가 된다 — "김철수 → 주문 → MacBook Pro → 노트북 카테고리"</div>
+            </div>
+
+            <div class="insight-box">
+                <strong>이것이 관계형 DB와 근본적으로 다른 점이다.</strong> 관계형 DB에서 "김철수가 주문한 제품의 카테고리"를 찾으려면 고객 테이블 → 주문 테이블 → 주문상품 테이블 → 제품 테이블 → 카테고리 테이블을 JOIN해야 한다. 지식 그래프에서는 노드를 따라가기만 하면 된다. 관계가 깊어질수록 이 차이는 극적으로 커진다.
+            </div>
+        </div>
+    </section>
+
+    <!-- GraphRAG Section -->
+    <section class="section section-dark" id="graphrag">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">GraphRAG</span>
+                <h2 class="section-title">GraphRAG: 지식 그래프 + RAG</h2>
+                <p class="section-desc">벡터 검색만으로 한계에 부딪혔다면 — 그래프가 답일 수 있다</p>
+            </div>
+
+            <!-- Benchmark -->
+            <div class="bench-list">
+                <div class="bench-item">
+                    <div class="bench-label">
+                        <span>멀티홉 추론 (복잡한 질문)</span>
+                        <span>GraphRAG 86% vs Vector 32%</span>
+                    </div>
+                    <div class="bench-bars">
+                        <div class="bench-bar bench-bar-graph" style="width:86%">GraphRAG 86%</div>
+                        <div class="bench-bar bench-bar-vector" style="width:32%">Vector 32%</div>
+                    </div>
+                </div>
+                <div class="bench-item">
+                    <div class="bench-label">
+                        <span>수치 추론</span>
+                        <span>GraphRAG 100% vs Vector 50%</span>
+                    </div>
+                    <div class="bench-bars">
+                        <div class="bench-bar bench-bar-graph" style="width:100%">GraphRAG 100%</div>
+                        <div class="bench-bar bench-bar-vector" style="width:50%">Vector 50%</div>
+                    </div>
+                </div>
+                <div class="bench-item">
+                    <div class="bench-label">
+                        <span>집계 쿼리 (스키마 기반)</span>
+                        <span>GraphRAG 90% vs Vector 0%</span>
+                    </div>
+                    <div class="bench-bars">
+                        <div class="bench-bar bench-bar-graph" style="width:90%">GraphRAG 90%</div>
+                        <div class="bench-bar bench-bar-vector" style="width:0; min-width:60px">Vector 0%</div>
+                    </div>
+                </div>
+                <div class="bench-item">
+                    <div class="bench-label">
+                        <span>단순 의미 검색 (문서 찾기)</span>
+                        <span>비슷 — 그래프 오버헤드만 추가</span>
+                    </div>
+                    <div class="bench-bars">
+                        <div class="bench-bar bench-bar-graph" style="width:75%">GraphRAG ~동등</div>
+                        <div class="bench-bar bench-bar-vector" style="width:75%">Vector ~동등</div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-bottom:32px;">
+                출처: <a href="https://www.falkordb.com/blog/graphrag-accuracy-diffbot-falkordb/" target="_blank" style="color:var(--accent)">FalkorDB</a>,
+                <a href="https://tianpan.co/blog/2026-04-19-graphrag-vs-vector-rag-architecture-decision" target="_blank" style="color:var(--accent)">TianPan</a>,
+                <a href="https://www.lettria.com/blogpost/vectorrag-vs-graphrag-a-convincing-comparison" target="_blank" style="color:var(--accent)">Lettria</a>
+            </p>
+
+            <div class="comparison-table-wrap">
+                <table class="cmp-table">
+                    <thead>
+                        <tr>
+                            <th>질문 유형</th>
+                            <th>Vector RAG</th>
+                            <th>GraphRAG</th>
+                            <th>추천</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>"X에 대한 문서 찾아줘"</td>
+                            <td class="cmp-win">적합</td>
+                            <td>과잉</td>
+                            <td>Vector</td>
+                        </tr>
+                        <tr>
+                            <td>"A와 B의 관계가 뭐야?"</td>
+                            <td class="cmp-lose">부족</td>
+                            <td class="cmp-win">적합</td>
+                            <td>Graph</td>
+                        </tr>
+                        <tr>
+                            <td>"지난달 X의 총 매출은?"</td>
+                            <td class="cmp-lose">불가</td>
+                            <td class="cmp-win">적합</td>
+                            <td>Graph</td>
+                        </tr>
+                        <tr>
+                            <td>"A가 B에게 미친 영향의 경로?"</td>
+                            <td class="cmp-lose">불가</td>
+                            <td class="cmp-win">적합</td>
+                            <td>Graph</td>
+                        </tr>
+                        <tr>
+                            <td>"이 주제의 최신 논문 요약해줘"</td>
+                            <td class="cmp-win">적합</td>
+                            <td>불필요</td>
+                            <td>Vector</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="insight-box">
+                <strong>80/15/5 법칙:</strong> <a href="https://tianpan.co/blog/2026-04-19-graphrag-vs-vector-rag-architecture-decision" target="_blank" style="color:var(--accent)">2026년 벤치마크 합의</a>에 따르면, 기업 쿼리의 약 80%는 단순 의미 검색(Vector), 15%는 구조화된 추론(Graph), 5%는 완전한 에이전트 처리가 필요하다. 둘 중 하나를 고르는 것이 아니라 <strong>하이브리드 라우터</strong>가 답이다.
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="section" id="tools">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Tools</span>
+                <h2 class="section-title">실전 도구 생태계</h2>
+                <p class="section-desc">지식 그래프를 직접 만들어보기 위한 도구들</p>
+            </div>
+
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <span class="tool-badge tool-badge-graph">Graph DB</span>
+                    <h4>Neo4j</h4>
+                    <div class="tool-desc">가장 널리 사용되는 그래프 DB. Cypher 쿼리 언어, 데스크톱 앱으로 빠른 시작 가능. "Ontologies as a First-Class Citizen" 로드맵 (2026).</div>
+                    <div class="tool-meta">Cypher · Java · 커뮤니티 최대</div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-badge tool-badge-graph">Graph DB</span>
+                    <h4>FalkorDB</h4>
+                    <div class="tool-desc">실시간 AI 특화 그래프 DB. 희소 행렬 곱셈 기반 순회로 초저지연. Redis 모듈로 동작. GraphRAG SDK로 자동 온톨로지 생성 지원.</div>
+                    <div class="tool-meta">C · Redis Module · Docker 한 줄 시작</div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-badge tool-badge-framework">Framework</span>
+                    <h4>Graphiti (by Zep)</h4>
+                    <div class="tool-desc">시간 인식 지식 그래프 프레임워크. AI 에이전트 메모리 특화. Neo4j, FalkorDB, Amazon Neptune 등 다양한 DB 지원. GitHub 45k+ 스타.</div>
+                    <div class="tool-meta">Python · 멀티에이전트 · 실시간</div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-badge tool-badge-framework">Framework</span>
+                    <h4>LangChain + LangGraph</h4>
+                    <div class="tool-desc">LangChain 생태계에서 GraphRAG 파이프라인 구축. Neo4j, FalkorDB 통합. 벡터 + 그래프 하이브리드 검색 지원.</div>
+                    <div class="tool-meta">Python/JS · 가장 넓은 통합</div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-badge tool-badge-platform">Platform</span>
+                    <h4>TrustGraph</h4>
+                    <div class="tool-desc">Context Operating System. OntologyRAG 지원 — 온톨로지 기반 컨텍스트 그래프를 자동 구축하고 관리.</div>
+                    <div class="tool-meta">오픈소스 · OntologyRAG</div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-badge tool-badge-platform">Platform</span>
+                    <h4>GraphRAG SDK (FalkorDB)</h4>
+                    <div class="tool-desc">비정형 데이터에서 자동으로 온톨로지를 감지하고 지식 그래프를 생성. 수동/자동 온톨로지 관리 모두 지원.</div>
+                    <div class="tool-meta">Python · 자동 온톨로지 · 프로덕션급</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section class="section section-dark" id="practice">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Practice</span>
+                <h2 class="section-title">실전: 어디서부터 시작할까</h2>
+                <p class="section-desc">온톨로지를 처음 만드는 사람을 위한 단계별 접근</p>
+            </div>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <div class="concept-icon" style="background:var(--green-dim);color:var(--green)">1</div>
+                    <h4>DB 스키마에서 시작하라</h4>
+                    <p><a href="https://arxiv.org/abs/2511.05991" target="_blank" style="color:var(--accent)">연구</a>에 따르면, DB 스키마에서 온톨로지를 추출하면 텍스트에서 추출한 것과 성능이 비슷하면서 비용은 훨씬 낮다. DDL(테이블 정의)을 LLM에게 주면 클래스, 속성, 관계를 자동 추출할 수 있다. 이미 있는 데이터의 구조를 활용하라.</p>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon" style="background:var(--blue-dim);color:var(--blue)">2</div>
+                    <h4>작게 시작하라</h4>
+                    <p>노드 타입 3~7개, 관계 타입 5~15개로 시작. 50개 클래스의 완벽한 온톨로지보다 5개 클래스의 정확한 온톨로지가 낫다. 필요에 따라 점진적으로 확장.</p>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon" style="background:var(--purple-dim);color:var(--purple)">3</div>
+                    <h4>하이브리드로 가라</h4>
+                    <p>벡터 검색을 버리고 그래프로 갈 필요 없다. 80%의 쿼리는 벡터 검색으로 충분하다. 복잡한 관계 추론이 필요한 15%에 그래프를 쓰고, 나머지는 벡터에 맡겨라.</p>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon" style="background:var(--orange-dim);color:var(--orange)">4</div>
+                    <h4>엔티티 해소(Entity Resolution)에 투자하라</h4>
+                    <p>초기 GraphRAG 구현에서 가장 큰 문제: "John Doe, 45" vs "John Doe, age 45", "Type 2 Diabetes" vs "T2D". 같은 엔티티를 다른 이름으로 인식하면 그래프가 무너진다. 동의어 사전과 정규화가 핵심.</p>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <strong>ROI 참고:</strong> <a href="https://medium.com/@claudiubranzan/from-llms-to-knowledge-graphs-building-production-ready-graph-systems-in-2025-2b4aff1ec99a" target="_blank" style="color:var(--accent)">2024~2025년 프로덕션 사례</a>에서 지식 그래프 도입 조직은 300~320% ROI를 달성했다. 단, 이건 데이터가 준비된 조직의 이야기다. 데이터 구조화(<a href="https://desty.github.io/blog/13-ai-ready-data/" target="_blank" style="color:var(--accent)">AI-Ready Data</a>)가 먼저다.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-logo">
+                        <span class="nav-logo-icon">O</span>
+                        <span>Ontology & KG Study</span>
+                    </div>
+                    <p>데이터 구조화의 끝판왕. 데이터에 의미를 부여하고, AI가 진정으로 "이해"하는 지식을 만드는 방법.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Prerequisites</h4>
+                    <ul>
+                        <li><a href="https://desty.github.io/blog/13-ai-ready-data/" target="_blank">블로그: AI-Ready Data</a></li>
+                        <li><a href="https://desty.github.io/rag-guide/" target="_blank">RAG 완전 가이드</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>References</h4>
+                    <ul>
+                        <li><a href="https://arxiv.org/abs/2511.05991" target="_blank">Ontology Learning & KG Construction (arXiv)</a></li>
+                        <li><a href="https://www.gooddata.ai/blog/from-rag-to-graphrag-knowledge-graphs-ontologies-and-smarter-ai/" target="_blank">GoodData: From RAG to GraphRAG</a></li>
+                        <li><a href="https://medium.com/graph-praxis/graph-rag-in-2026-a-practitioners-guide-to-what-actually-works-dca4962e7517" target="_blank">Graph RAG 2026 실전 가이드</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="https://desty.github.io/blog/" target="_blank">Blog</a></li>
+                        <li><a href="https://www.linkedin.com/in/desty" target="_blank">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Built by <a href="https://desty.github.io/">desty</a>. Last updated: 2026-05-16.</p>
+                <span class="footer-version">v2026.05</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="common/base.js"></script>
+</body>
+</html>

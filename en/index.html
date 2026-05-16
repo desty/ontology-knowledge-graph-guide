@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="guide-version" content="2026.05">
+    <title>Ontology & Knowledge Graph Study</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../common/base.css">
+    <link rel="stylesheet" href="../style.css">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4L031NBC3Z"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-4L031NBC3Z');
+    </script>
+</head>
+<body>
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <nav class="nav" id="nav">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-logo">
+                <span class="nav-logo-icon">O</span>
+                <span>Ontology & KG</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#what" class="nav-link">Concepts</a>
+                <a href="#spectrum" class="nav-link">Spectrum</a>
+                <a href="#triple" class="nav-link">Triples</a>
+                <a href="#graphrag" class="nav-link">GraphRAG</a>
+                <a href="#tools" class="nav-link">Tools</a>
+                <a href="#practice" class="nav-link">Practice</a>
+            </div>
+            <a href="../" class="lang-toggle" title="한국어로 읽기">KO</a>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-grid"></div>
+            <div class="hero-glow hero-glow-1"></div>
+            <div class="hero-glow hero-glow-2"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-badge">Study Material</div>
+            <h1 class="hero-title">
+                Ontology &<br>
+                <span class="hero-gradient">Knowledge Graphs</span>
+            </h1>
+            <p class="hero-subtitle">
+                The endgame of data structuring<br>
+                Building data that AI truly "understands"
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <span class="hero-stat-number">4</span>
+                    <span class="hero-stat-label">Ontology Levels</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">3.4x</span>
+                    <span class="hero-stat-label">KG-grounded LLM Accuracy</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-number">86%</span>
+                    <span class="hero-stat-label">GraphRAG Multi-hop Accuracy</span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a href="#what" class="btn btn-primary">Start with Concepts</a>
+                <a href="#graphrag" class="btn btn-secondary">Jump to GraphRAG</a>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <div class="hero-scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- What Section -->
+    <section class="section" id="what">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Concepts</span>
+                <h2 class="section-title">What Are Ontology & Knowledge Graphs?</h2>
+                <p class="section-desc">Two core concepts for giving data "meaning"</p>
+            </div>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <div class="concept-icon">O</div>
+                    <h4>Ontology</h4>
+                    <p>A <strong>formal definition of concepts and relationships</strong> in a domain. "Customers place orders, orders contain products, products belong to categories" — expressed in a machine-readable format. An ontology is a <strong>schema</strong> — it defines the structure and rules of data, not the data itself.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">K</div>
+                    <h4>Knowledge Graph</h4>
+                    <p><strong>Actual data connected as nodes and edges</strong> based on an ontology. If the ontology says "customers place orders," the knowledge graph says "John placed Order #1234." A knowledge graph contains <strong>instance data</strong>.</p>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <strong>Simply put:</strong> An ontology is the column headers of an empty spreadsheet (schema). A knowledge graph is the actual data filled in. But unlike a spreadsheet, data is represented as a <strong>graph</strong> (nodes and edges), so complex relationships are naturally expressed.
+            </div>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <div class="concept-icon">≠</div>
+                    <h4>How Is This Different from a Relational DB?</h4>
+                    <p>Relational DBs express relationships through <strong>tables and JOINs</strong>. As relationships deepen, JOINs get complex and performance drops. Knowledge graphs store relationships as first-class citizens — finding "3-hop relationships" is natural and fast. When AI needs "categories of products bought by John's colleagues," graph traversal beats 5 JOINs.</p>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">∴</div>
+                    <h4>Why Does This Matter for AI?</h4>
+                    <p><a href="https://agentmarketcap.ai/blog/2026/04/07/graph-rag-vs-vector-rag-agent-memory-neo4j-pgvector" target="_blank" style="color:var(--accent)">Benchmarks</a> show: LLM without knowledge graph = 16.7% accuracy. With knowledge graph = 56.2% — a <strong>3.4x improvement</strong>. On complex queries with 10+ entities, vector search accuracy drops to 0% while graph-based stays above 70%.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spectrum Section -->
+    <section class="section section-dark" id="spectrum">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Spectrum</span>
+                <h2 class="section-title">Ontology Spectrum: Simple to Complex</h2>
+                <p class="section-desc">You don't need OWL on day one — add depth incrementally</p>
+            </div>
+
+            <div class="spectrum-track">
+                <div class="spectrum-level spectrum-l1">
+                    <h4>Glossary</h4>
+                    <p>A list of terms with definitions</p>
+                    <span class="spectrum-tag">Starting Point</span>
+                </div>
+                <div class="spectrum-level spectrum-l2">
+                    <h4>Taxonomy</h4>
+                    <p>Hierarchy (is-a). e.g. Animal &gt; Mammal &gt; Dog</p>
+                    <span class="spectrum-tag">Classification</span>
+                </div>
+                <div class="spectrum-level spectrum-l3">
+                    <h4>Thesaurus</h4>
+                    <p>Synonyms, related terms, broader/narrower</p>
+                    <span class="spectrum-tag">Relations</span>
+                </div>
+                <div class="spectrum-level spectrum-l4">
+                    <h4>Ontology</h4>
+                    <p>Properties, constraints, logical rules, inference</p>
+                    <span class="spectrum-tag">Reasoning</span>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <strong>Practical tip:</strong> <a href="https://medium.com/@aiwithakashgoyal/beyond-simple-extraction-how-production-grade-ontologies-transform-graphrag-from-prototype-to-333742fa41a6" target="_blank" style="color:var(--accent)">Production experience</a> shows 3–7 node types and 5–15 relationship types is optimal. A simple 5-class ontology with 10 well-defined properties extracts more reliably than a 50-class deep hierarchy. More complex ≠ better.
+            </div>
+        </div>
+    </section>
+
+    <!-- Triple Section -->
+    <section class="section" id="triple">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Building Blocks</span>
+                <h2 class="section-title">Triples: The Atomic Unit of Knowledge Graphs</h2>
+                <p class="section-desc">Every knowledge graph is built from Subject-Predicate-Object triples</p>
+            </div>
+
+            <div class="triple-card">
+                <div class="triple-row">
+                    <div class="triple-node triple-subject">John (Subject)</div>
+                    <div class="triple-arrow">→</div>
+                    <div class="triple-node triple-predicate">placed (Predicate)</div>
+                    <div class="triple-arrow">→</div>
+                    <div class="triple-node triple-object">Order #1234 (Object)</div>
+                </div>
+                <div class="triple-caption">Subject (who) → Predicate (did what) → Object (to what)</div>
+            </div>
+
+            <div class="triple-card">
+                <div class="triple-row">
+                    <div class="triple-node triple-subject">Order #1234</div>
+                    <div class="triple-arrow">→</div>
+                    <div class="triple-node triple-predicate">contains</div>
+                    <div class="triple-arrow">→</div>
+                    <div class="triple-node triple-object">MacBook Pro</div>
+                </div>
+                <div class="triple-row" style="margin-top:12px">
+                    <div class="triple-node triple-subject">MacBook Pro</div>
+                    <div class="triple-arrow">→</div>
+                    <div class="triple-node triple-predicate">belongs to</div>
+                    <div class="triple-arrow">→</div>
+                    <div class="triple-node triple-object">Laptop Category</div>
+                </div>
+                <div class="triple-caption">Chain triples to form a graph — "John → Order → MacBook Pro → Laptop Category"</div>
+            </div>
+
+            <div class="insight-box">
+                <strong>This is fundamentally different from relational DBs.</strong> To find "the category of products John ordered" in SQL, you JOIN customers → orders → order_items → products → categories. In a knowledge graph, you simply traverse nodes. The deeper the relationship, the more dramatic this advantage becomes.
+            </div>
+        </div>
+    </section>
+
+    <!-- GraphRAG Section -->
+    <section class="section section-dark" id="graphrag">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">GraphRAG</span>
+                <h2 class="section-title">GraphRAG: Knowledge Graph + RAG</h2>
+                <p class="section-desc">If vector search hit its limits — graphs may be the answer</p>
+            </div>
+
+            <div class="bench-list">
+                <div class="bench-item">
+                    <div class="bench-label">
+                        <span>Multi-hop Reasoning (Complex Questions)</span>
+                        <span>GraphRAG 86% vs Vector 32%</span>
+                    </div>
+                    <div class="bench-bars">
+                        <div class="bench-bar bench-bar-graph" style="width:86%">GraphRAG 86%</div>
+                        <div class="bench-bar bench-bar-vector" style="width:32%">Vector 32%</div>
+                    </div>
+                </div>
+                <div class="bench-item">
+                    <div class="bench-label">
+                        <span>Numerical Reasoning</span>
+                        <span>GraphRAG 100% vs Vector 50%</span>
+                    </div>
+                    <div class="bench-bars">
+                        <div class="bench-bar bench-bar-graph" style="width:100%">GraphRAG 100%</div>
+                        <div class="bench-bar bench-bar-vector" style="width:50%">Vector 50%</div>
+                    </div>
+                </div>
+                <div class="bench-item">
+                    <div class="bench-label">
+                        <span>Aggregation Queries (Schema-bound)</span>
+                        <span>GraphRAG 90% vs Vector 0%</span>
+                    </div>
+                    <div class="bench-bars">
+                        <div class="bench-bar bench-bar-graph" style="width:90%">GraphRAG 90%</div>
+                        <div class="bench-bar bench-bar-vector" style="width:0; min-width:60px">Vector 0%</div>
+                    </div>
+                </div>
+                <div class="bench-item">
+                    <div class="bench-label">
+                        <span>Simple Semantic Search (Find Docs)</span>
+                        <span>Comparable — graph adds overhead only</span>
+                    </div>
+                    <div class="bench-bars">
+                        <div class="bench-bar bench-bar-graph" style="width:75%">GraphRAG ~equal</div>
+                        <div class="bench-bar bench-bar-vector" style="width:75%">Vector ~equal</div>
+                    </div>
+                </div>
+            </div>
+
+            <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-bottom:32px;">
+                Sources: <a href="https://www.falkordb.com/blog/graphrag-accuracy-diffbot-falkordb/" target="_blank" style="color:var(--accent)">FalkorDB</a>,
+                <a href="https://tianpan.co/blog/2026-04-19-graphrag-vs-vector-rag-architecture-decision" target="_blank" style="color:var(--accent)">TianPan</a>,
+                <a href="https://www.lettria.com/blogpost/vectorrag-vs-graphrag-a-convincing-comparison" target="_blank" style="color:var(--accent)">Lettria</a>
+            </p>
+
+            <div class="comparison-table-wrap">
+                <table class="cmp-table">
+                    <thead>
+                        <tr>
+                            <th>Query Type</th>
+                            <th>Vector RAG</th>
+                            <th>GraphRAG</th>
+                            <th>Recommendation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>"Find docs about topic X"</td>
+                            <td class="cmp-win">Good fit</td>
+                            <td>Overkill</td>
+                            <td>Vector</td>
+                        </tr>
+                        <tr>
+                            <td>"What's the relationship between A and B?"</td>
+                            <td class="cmp-lose">Insufficient</td>
+                            <td class="cmp-win">Good fit</td>
+                            <td>Graph</td>
+                        </tr>
+                        <tr>
+                            <td>"Total sales of X last month?"</td>
+                            <td class="cmp-lose">Can't do</td>
+                            <td class="cmp-win">Good fit</td>
+                            <td>Graph</td>
+                        </tr>
+                        <tr>
+                            <td>"Path of influence from A to B?"</td>
+                            <td class="cmp-lose">Can't do</td>
+                            <td class="cmp-win">Good fit</td>
+                            <td>Graph</td>
+                        </tr>
+                        <tr>
+                            <td>"Summarize latest papers on this topic"</td>
+                            <td class="cmp-win">Good fit</td>
+                            <td>Unnecessary</td>
+                            <td>Vector</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="insight-box">
+                <strong>The 80/15/5 rule:</strong> <a href="https://tianpan.co/blog/2026-04-19-graphrag-vs-vector-rag-architecture-decision" target="_blank" style="color:var(--accent)">2026 benchmark consensus</a> shows ~80% of enterprise queries are simple semantic search (Vector), ~15% need structured reasoning (Graph), ~5% need full agentic treatment. It's not either/or — a <strong>hybrid router</strong> is the answer.
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools Section -->
+    <section class="section" id="tools">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Tools</span>
+                <h2 class="section-title">Tool Ecosystem</h2>
+                <p class="section-desc">Tools for building your own knowledge graphs</p>
+            </div>
+
+            <div class="tool-grid">
+                <div class="tool-card">
+                    <span class="tool-badge tool-badge-graph">Graph DB</span>
+                    <h4>Neo4j</h4>
+                    <div class="tool-desc">Most widely used graph DB. Cypher query language, desktop app for quick start. "Ontologies as a First-Class Citizen" on 2026 roadmap.</div>
+                    <div class="tool-meta">Cypher · Java · Largest community</div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-badge tool-badge-graph">Graph DB</span>
+                    <h4>FalkorDB</h4>
+                    <div class="tool-desc">Real-time AI-optimized graph DB. Sparse matrix multiplication for ultra-low latency traversals. Runs as Redis module. GraphRAG SDK for auto ontology generation.</div>
+                    <div class="tool-meta">C · Redis Module · One-line Docker start</div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-badge tool-badge-framework">Framework</span>
+                    <h4>Graphiti (by Zep)</h4>
+                    <div class="tool-desc">Temporally-aware knowledge graph framework. AI agent memory specialized. Supports Neo4j, FalkorDB, Amazon Neptune. 45k+ GitHub stars.</div>
+                    <div class="tool-meta">Python · Multi-agent · Real-time</div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-badge tool-badge-framework">Framework</span>
+                    <h4>LangChain + LangGraph</h4>
+                    <div class="tool-desc">Build GraphRAG pipelines in the LangChain ecosystem. Neo4j, FalkorDB integration. Supports vector + graph hybrid search.</div>
+                    <div class="tool-meta">Python/JS · Broadest integrations</div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-badge tool-badge-platform">Platform</span>
+                    <h4>TrustGraph</h4>
+                    <div class="tool-desc">The Context Operating System. OntologyRAG support — automatically builds and manages ontology-based context graphs.</div>
+                    <div class="tool-meta">Open source · OntologyRAG</div>
+                </div>
+
+                <div class="tool-card">
+                    <span class="tool-badge tool-badge-platform">Platform</span>
+                    <h4>GraphRAG SDK (FalkorDB)</h4>
+                    <div class="tool-desc">Auto-detect ontologies and generate knowledge graphs from unstructured data. Manual and automatic ontology management.</div>
+                    <div class="tool-meta">Python · Auto ontology · Production-grade</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section class="section section-dark" id="practice">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Practice</span>
+                <h2 class="section-title">Getting Started: A Step-by-Step Approach</h2>
+                <p class="section-desc">For first-time ontology builders</p>
+            </div>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <div class="concept-icon" style="background:var(--green-dim);color:var(--green)">1</div>
+                    <h4>Start from Your DB Schema</h4>
+                    <p><a href="https://arxiv.org/abs/2511.05991" target="_blank" style="color:var(--accent)">Research</a> shows ontologies extracted from DB schemas perform comparably to text-derived ones, at far lower cost. Feed DDL (table definitions) to an LLM to auto-extract classes, properties, and relationships. Leverage existing data structure.</p>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon" style="background:var(--blue-dim);color:var(--blue)">2</div>
+                    <h4>Start Small</h4>
+                    <p>Begin with 3–7 node types and 5–15 relationship types. A precise 5-class ontology beats a perfect 50-class one. Expand incrementally as needs arise.</p>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon" style="background:var(--purple-dim);color:var(--purple)">3</div>
+                    <h4>Go Hybrid</h4>
+                    <p>No need to abandon vector search for graphs. 80% of queries work fine with vector search. Use graphs for the 15% requiring complex relationship reasoning. Let vectors handle the rest.</p>
+                </div>
+
+                <div class="concept-card">
+                    <div class="concept-icon" style="background:var(--orange-dim);color:var(--orange)">4</div>
+                    <h4>Invest in Entity Resolution</h4>
+                    <p>The biggest issue in early GraphRAG: "John Doe, 45" vs "John Doe, age 45", "Type 2 Diabetes" vs "T2D". If the same entity has different names, the graph breaks. Synonym dictionaries and normalization are essential.</p>
+                </div>
+            </div>
+
+            <div class="insight-box">
+                <strong>ROI reference:</strong> <a href="https://medium.com/@claudiubranzan/from-llms-to-knowledge-graphs-building-production-ready-graph-systems-in-2025-2b4aff1ec99a" target="_blank" style="color:var(--accent)">2024–2025 production cases</a> show organizations adopting knowledge graphs achieved 300–320% ROI. But this is for orgs with ready data. Data structuring (<a href="https://desty.github.io/en/blog/13-ai-ready-data/" target="_blank" style="color:var(--accent)">AI-Ready Data</a>) comes first.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-logo">
+                        <span class="nav-logo-icon">O</span>
+                        <span>Ontology & KG Study</span>
+                    </div>
+                    <p>The endgame of data structuring. Give data meaning and build knowledge that AI truly "understands."</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Prerequisites</h4>
+                    <ul>
+                        <li><a href="https://desty.github.io/en/blog/13-ai-ready-data/" target="_blank">Blog: AI-Ready Data</a></li>
+                        <li><a href="https://desty.github.io/rag-guide/en/" target="_blank">RAG Complete Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>References</h4>
+                    <ul>
+                        <li><a href="https://arxiv.org/abs/2511.05991" target="_blank">Ontology Learning & KG Construction (arXiv)</a></li>
+                        <li><a href="https://www.gooddata.ai/blog/from-rag-to-graphrag-knowledge-graphs-ontologies-and-smarter-ai/" target="_blank">GoodData: From RAG to GraphRAG</a></li>
+                        <li><a href="https://medium.com/graph-praxis/graph-rag-in-2026-a-practitioners-guide-to-what-actually-works-dca4962e7517" target="_blank">Graph RAG 2026 Practitioner's Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Links</h4>
+                    <ul>
+                        <li><a href="https://desty.github.io/en/blog/" target="_blank">Blog</a></li>
+                        <li><a href="https://www.linkedin.com/in/desty" target="_blank">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Built by <a href="https://desty.github.io/">desty</a>. Last updated: 2026-05-16.</p>
+                <span class="footer-version">v2026.05</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../common/base.js"></script>
+</body>
+</html>
