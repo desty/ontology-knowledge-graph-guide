@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="guide-version" content="2026.05">
-    <title>Ontology & Knowledge Graph Study</title>
+    <meta name="guide-version" content="2026.07">
+    <title>Ontology & Knowledge Graph Guide</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -50,14 +50,14 @@
             <div class="hero-glow hero-glow-2"></div>
         </div>
         <div class="container hero-content">
-            <div class="hero-badge">Study Material</div>
+            <div class="hero-badge">Guide</div>
             <h1 class="hero-title">
                 Ontology &<br>
                 <span class="hero-gradient">Knowledge Graphs</span>
             </h1>
             <p class="hero-subtitle">
-                The endgame of data structuring<br>
-                Building data that AI truly "understands"
+                Data modeling with explicit relationships<br>
+                Building evidence AI can trace
             </p>
             <div class="hero-stats">
                 <div class="hero-stat">
@@ -65,12 +65,12 @@
                     <span class="hero-stat-label">Ontology Levels</span>
                 </div>
                 <div class="hero-stat">
-                    <span class="hero-stat-number">3.4x</span>
-                    <span class="hero-stat-label">KG-grounded LLM Accuracy</span>
+                    <span class="hero-stat-number">Relation-first</span>
+                    <span class="hero-stat-label">Node + Edge Data Model</span>
                 </div>
                 <div class="hero-stat">
-                    <span class="hero-stat-number">86%</span>
-                    <span class="hero-stat-label">GraphRAG Multi-hop Accuracy</span>
+                    <span class="hero-stat-number">Hybrid</span>
+                    <span class="hero-stat-label">Vector + Graph Routing</span>
                 </div>
             </div>
             <div class="hero-actions">
@@ -118,7 +118,7 @@
                 <div class="concept-card">
                     <div class="concept-icon">∴</div>
                     <h4>Why Does This Matter for AI?</h4>
-                    <p><a href="https://agentmarketcap.ai/blog/2026/04/07/graph-rag-vs-vector-rag-agent-memory-neo4j-pgvector" target="_blank" style="color:var(--accent)">Benchmarks</a> show: LLM without knowledge graph = 16.7% accuracy. With knowledge graph = 56.2% — a <strong>3.4x improvement</strong>. On complex queries with 10+ entities, vector search accuracy drops to 0% while graph-based stays above 70%.</p>
+                    <p>Vector retrieval is strong at finding semantically similar documents, but it does not preserve relation types and paths explicitly. Knowledge graphs supply that structure for multi-hop traversal and corpus-level synthesis. The benefit still depends on the data, questions, and extraction quality, so validate it per task, as in <a href="https://arxiv.org/abs/2404.16130" target="_blank" style="color:var(--accent)">Microsoft Research's GraphRAG study</a>.</p>
                 </div>
             </div>
         </div>
@@ -157,7 +157,7 @@
             </div>
 
             <div class="insight-box">
-                <strong>Practical tip:</strong> <a href="https://medium.com/@aiwithakashgoyal/beyond-simple-extraction-how-production-grade-ontologies-transform-graphrag-from-prototype-to-333742fa41a6" target="_blank" style="color:var(--accent)">Production experience</a> shows 3–7 node types and 5–15 relationship types is optimal. A simple 5-class ontology with 10 well-defined properties extracts more reliably than a 50-class deep hierarchy. More complex ≠ better.
+                <strong>Practical principle:</strong> There is no universally optimal class count. Derive the minimum concepts, relations, and constraints from the competency questions, then expand when a new question cannot be represented. Formal logic such as OWL can wait until reasoning or interoperability requirements justify it.
             </div>
         </div>
     </section>
@@ -215,54 +215,9 @@
                 <p class="section-desc">If vector search hit its limits — graphs may be the answer</p>
             </div>
 
-            <div class="bench-list">
-                <div class="bench-item">
-                    <div class="bench-label">
-                        <span>Multi-hop Reasoning (Complex Questions)</span>
-                        <span>GraphRAG 86% vs Vector 32%</span>
-                    </div>
-                    <div class="bench-bars">
-                        <div class="bench-bar bench-bar-graph" style="width:86%">GraphRAG 86%</div>
-                        <div class="bench-bar bench-bar-vector" style="width:32%">Vector 32%</div>
-                    </div>
-                </div>
-                <div class="bench-item">
-                    <div class="bench-label">
-                        <span>Numerical Reasoning</span>
-                        <span>GraphRAG 100% vs Vector 50%</span>
-                    </div>
-                    <div class="bench-bars">
-                        <div class="bench-bar bench-bar-graph" style="width:100%">GraphRAG 100%</div>
-                        <div class="bench-bar bench-bar-vector" style="width:50%">Vector 50%</div>
-                    </div>
-                </div>
-                <div class="bench-item">
-                    <div class="bench-label">
-                        <span>Aggregation Queries (Schema-bound)</span>
-                        <span>GraphRAG 90% vs Vector 0%</span>
-                    </div>
-                    <div class="bench-bars">
-                        <div class="bench-bar bench-bar-graph" style="width:90%">GraphRAG 90%</div>
-                        <div class="bench-bar bench-bar-vector" style="width:0; min-width:60px">Vector 0%</div>
-                    </div>
-                </div>
-                <div class="bench-item">
-                    <div class="bench-label">
-                        <span>Simple Semantic Search (Find Docs)</span>
-                        <span>Comparable — graph adds overhead only</span>
-                    </div>
-                    <div class="bench-bars">
-                        <div class="bench-bar bench-bar-graph" style="width:75%">GraphRAG ~equal</div>
-                        <div class="bench-bar bench-bar-vector" style="width:75%">Vector ~equal</div>
-                    </div>
-                </div>
+            <div class="insight-box">
+                <strong>Separate this first:</strong> GraphRAG is not one fixed algorithm with a universal accuracy score. Change graph construction, retrieval strategy, corpus, or question set and the result changes. The table below is a routing guide derived from the <a href="https://arxiv.org/abs/2404.16130" target="_blank" style="color:var(--accent)">original research problem</a> and data-model properties, not a universal percentage benchmark.
             </div>
-
-            <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-bottom:32px;">
-                Sources: <a href="https://www.falkordb.com/blog/graphrag-accuracy-diffbot-falkordb/" target="_blank" style="color:var(--accent)">FalkorDB</a>,
-                <a href="https://tianpan.co/blog/2026-04-19-graphrag-vs-vector-rag-architecture-decision" target="_blank" style="color:var(--accent)">TianPan</a>,
-                <a href="https://www.lettria.com/blogpost/vectorrag-vs-graphrag-a-convincing-comparison" target="_blank" style="color:var(--accent)">Lettria</a>
-            </p>
 
             <div class="comparison-table-wrap">
                 <table class="cmp-table">
@@ -288,10 +243,10 @@
                             <td>Graph</td>
                         </tr>
                         <tr>
-                            <td>"Total sales of X last month?"</td>
-                            <td class="cmp-lose">Can't do</td>
-                            <td class="cmp-win">Good fit</td>
-                            <td>Graph</td>
+                            <td>"Exact total sales of X last month?"</td>
+                            <td class="cmp-lose">Poor fit</td>
+                            <td>Generated answer is risky</td>
+                            <td class="cmp-win">Direct DB/graph query</td>
                         </tr>
                         <tr>
                             <td>"Path of influence from A to B?"</td>
@@ -310,7 +265,7 @@
             </div>
 
             <div class="insight-box">
-                <strong>The 80/15/5 rule:</strong> <a href="https://tianpan.co/blog/2026-04-19-graphrag-vs-vector-rag-architecture-decision" target="_blank" style="color:var(--accent)">2026 benchmark consensus</a> shows ~80% of enterprise queries are simple semantic search (Vector), ~15% need structured reasoning (Graph), ~5% need full agentic treatment. It's not either/or — a <strong>hybrid router</strong> is the answer.
+                <strong>Operating principle:</strong> Do not assume a fixed traffic split. Label real questions as semantic search, relationship traversal, global synthesis, or exact aggregation. Evaluate Vector, GraphRAG, and direct database queries per class, then set the policy for a <strong>hybrid router</strong>.
             </div>
         </div>
     </section>
@@ -342,7 +297,7 @@
                 <div class="tool-card">
                     <span class="tool-badge tool-badge-framework">Framework</span>
                     <h4>Graphiti (by Zep)</h4>
-                    <div class="tool-desc">Temporally-aware knowledge graph framework. AI agent memory specialized. Supports Neo4j, FalkorDB, Amazon Neptune. 45k+ GitHub stars.</div>
+                    <div class="tool-desc">A temporally aware knowledge graph framework specialized for AI agent memory, with support for Neo4j, FalkorDB, Amazon Neptune, and other backends.</div>
                     <div class="tool-meta">Python · Multi-agent · Real-time</div>
                 </div>
 
@@ -389,13 +344,13 @@
                 <div class="concept-card">
                     <div class="concept-icon" style="background:var(--blue-dim);color:var(--blue)">2</div>
                     <h4>Start Small</h4>
-                    <p>Begin with 3–7 node types and 5–15 relationship types. A precise 5-class ontology beats a perfect 50-class one. Expand incrementally as needs arise.</p>
+                    <p>Start with only the core nodes and relations needed to answer the first competency questions. There is no universal right class count. Expand incrementally when a new question cannot be represented, and record why.</p>
                 </div>
 
                 <div class="concept-card">
                     <div class="concept-icon" style="background:var(--purple-dim);color:var(--purple)">3</div>
                     <h4>Go Hybrid</h4>
-                    <p>No need to abandon vector search for graphs. 80% of queries work fine with vector search. Use graphs for the 15% requiring complex relationship reasoning. Let vectors handle the rest.</p>
+                    <p>There is no need to abandon vector search. Route semantic retrieval to vectors, relationship traversal and global synthesis to graphs, and exact aggregation to direct queries. Validate that policy on the real question distribution.</p>
                 </div>
 
                 <div class="concept-card">
@@ -406,7 +361,7 @@
             </div>
 
             <div class="insight-box">
-                <strong>ROI reference:</strong> <a href="https://medium.com/@claudiubranzan/from-llms-to-knowledge-graphs-building-production-ready-graph-systems-in-2025-2b4aff1ec99a" target="_blank" style="color:var(--accent)">2024–2025 production cases</a> show organizations adopting knowledge graphs achieved 300–320% ROI. But this is for orgs with ready data. Data structuring (<a href="https://desty.github.io/en/blog/13-ai-ready-data/" target="_blank" style="color:var(--accent)">AI-Ready Data</a>) comes first.
+                <strong>Adoption gate:</strong> ROI is not a fixed percentage; it depends on data readiness and query mix. Build a Vector RAG baseline first, then measure relationship-question correctness, latency, and indexing cost together. <a href="https://desty.github.io/en/blog/13-ai-ready-data/" target="_blank" style="color:var(--accent)">AI-Ready Data</a> with clean entities and traceable sources is a prerequisite.
             </div>
         </div>
     </section>
@@ -418,9 +373,9 @@
                 <div class="footer-main">
                     <div class="footer-logo">
                         <span class="nav-logo-icon">O</span>
-                        <span>Ontology & KG Study</span>
+                        <span>Ontology & KG Guide</span>
                     </div>
-                    <p>The endgame of data structuring. Give data meaning and build knowledge that AI truly "understands."</p>
+                    <p>Make concepts and relationships explicit so AI answers can be traced back to evidence.</p>
                 </div>
                 <div class="footer-links">
                     <h4>Prerequisites</h4>
@@ -433,8 +388,8 @@
                     <h4>References</h4>
                     <ul>
                         <li><a href="https://arxiv.org/abs/2511.05991" target="_blank">Ontology Learning & KG Construction (arXiv)</a></li>
-                        <li><a href="https://www.gooddata.ai/blog/from-rag-to-graphrag-knowledge-graphs-ontologies-and-smarter-ai/" target="_blank">GoodData: From RAG to GraphRAG</a></li>
-                        <li><a href="https://medium.com/graph-praxis/graph-rag-in-2026-a-practitioners-guide-to-what-actually-works-dca4962e7517" target="_blank">Graph RAG 2026 Practitioner's Guide</a></li>
+                        <li><a href="https://www.w3.org/TR/owl2-overview/" target="_blank">W3C: OWL 2 Overview</a></li>
+                        <li><a href="https://arxiv.org/abs/2404.16130" target="_blank">Microsoft Research: From Local to Global GraphRAG</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
@@ -446,8 +401,8 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>Built by <a href="https://desty.github.io/">desty</a>. Last updated: 2026-05-16.</p>
-                <span class="footer-version">v2026.05</span>
+                <p>Built by <a href="https://desty.github.io/">desty</a>. Last updated: 2026-07-19.</p>
+                <span class="footer-version">v2026.07</span>
             </div>
         </div>
     </footer>

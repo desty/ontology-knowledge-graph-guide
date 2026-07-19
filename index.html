@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="guide-version" content="2026.05">
-    <title>온톨로지 & 지식 그래프 스터디</title>
+    <meta name="guide-version" content="2026.07">
+    <title>온톨로지 & 지식 그래프 가이드</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -50,14 +50,14 @@
             <div class="hero-glow hero-glow-2"></div>
         </div>
         <div class="container hero-content">
-            <div class="hero-badge">Study Material</div>
+            <div class="hero-badge">Guide</div>
             <h1 class="hero-title">
                 온톨로지 &<br>
                 <span class="hero-gradient">지식 그래프</span>
             </h1>
             <p class="hero-subtitle">
-                데이터 구조화의 끝판왕<br>
-                AI가 "이해"하는 데이터를 만드는 법
+                관계를 명시하는 데이터 모델링<br>
+                AI가 근거를 따라갈 수 있는 데이터를 만드는 법
             </p>
             <div class="hero-stats">
                 <div class="hero-stat">
@@ -65,12 +65,12 @@
                     <span class="hero-stat-label">온톨로지 스펙트럼</span>
                 </div>
                 <div class="hero-stat">
-                    <span class="hero-stat-number">3.4x</span>
-                    <span class="hero-stat-label">KG 기반 LLM 정확도 향상</span>
+                    <span class="hero-stat-number">관계 중심</span>
+                    <span class="hero-stat-label">노드 + 엣지 데이터 모델</span>
                 </div>
                 <div class="hero-stat">
-                    <span class="hero-stat-number">86%</span>
-                    <span class="hero-stat-label">GraphRAG 멀티홉 정확도</span>
+                    <span class="hero-stat-number">Hybrid</span>
+                    <span class="hero-stat-label">Vector + Graph 라우팅</span>
                 </div>
             </div>
             <div class="hero-actions">
@@ -118,7 +118,7 @@
                 <div class="concept-card">
                     <div class="concept-icon">∴</div>
                     <h4>왜 AI에 중요한가?</h4>
-                    <p><a href="https://agentmarketcap.ai/blog/2026/04/07/graph-rag-vs-vector-rag-agent-memory-neo4j-pgvector" target="_blank" style="color:var(--accent)">벤치마크</a>에 따르면, 지식 그래프 없이 LLM을 사용하면 정확도 16.7%, 지식 그래프를 연결하면 56.2% — <strong>3.4배 향상</strong>. 엔티티가 10개 이상인 복잡한 질문에서는 벡터 검색 정확도가 0%로 떨어지지만, 지식 그래프 기반은 70% 이상을 유지한다.</p>
+                    <p>벡터 검색은 의미가 비슷한 문서를 찾는 데 강하지만, 관계의 종류와 경로를 그대로 보존하지는 않는다. 지식 그래프는 엔티티와 관계를 명시해 멀티홉 탐색과 전역 요약에 쓸 구조를 제공한다. 다만 효과는 데이터·질문·추출 품질에 따라 달라지므로, <a href="https://arxiv.org/abs/2404.16130" target="_blank" style="color:var(--accent)">Microsoft Research의 GraphRAG 연구</a>처럼 과업별 평가로 확인해야 한다.</p>
                 </div>
             </div>
         </div>
@@ -157,7 +157,7 @@
             </div>
 
             <div class="insight-box">
-                <strong>실전 가이드:</strong> <a href="https://medium.com/@aiwithakashgoyal/beyond-simple-extraction-how-production-grade-ontologies-transform-graphrag-from-prototype-to-333742fa41a6" target="_blank" style="color:var(--accent)">프로덕션 경험</a>에 따르면, 노드 타입 3~7개, 관계 타입 5~15개가 최적이다. 5개 클래스 + 10개 속성의 단순한 온톨로지가, 50개 클래스의 깊은 상속 구조보다 더 정확하게 추출된다. 복잡할수록 좋은 게 아니다.
+                <strong>실전 원칙:</strong> 보편적으로 최적인 클래스 수는 없다. 먼저 답해야 할 컴피턴시 질문에서 최소 개념·관계·제약을 도출하고, 새 질문을 표현할 수 없을 때 확장한다. OWL 같은 형식 논리는 실제 추론이나 상호운용 요구가 생긴 뒤 선택해도 늦지 않다.
             </div>
         </div>
     </section>
@@ -215,55 +215,9 @@
                 <p class="section-desc">벡터 검색만으로 한계에 부딪혔다면 — 그래프가 답일 수 있다</p>
             </div>
 
-            <!-- Benchmark -->
-            <div class="bench-list">
-                <div class="bench-item">
-                    <div class="bench-label">
-                        <span>멀티홉 추론 (복잡한 질문)</span>
-                        <span>GraphRAG 86% vs Vector 32%</span>
-                    </div>
-                    <div class="bench-bars">
-                        <div class="bench-bar bench-bar-graph" style="width:86%">GraphRAG 86%</div>
-                        <div class="bench-bar bench-bar-vector" style="width:32%">Vector 32%</div>
-                    </div>
-                </div>
-                <div class="bench-item">
-                    <div class="bench-label">
-                        <span>수치 추론</span>
-                        <span>GraphRAG 100% vs Vector 50%</span>
-                    </div>
-                    <div class="bench-bars">
-                        <div class="bench-bar bench-bar-graph" style="width:100%">GraphRAG 100%</div>
-                        <div class="bench-bar bench-bar-vector" style="width:50%">Vector 50%</div>
-                    </div>
-                </div>
-                <div class="bench-item">
-                    <div class="bench-label">
-                        <span>집계 쿼리 (스키마 기반)</span>
-                        <span>GraphRAG 90% vs Vector 0%</span>
-                    </div>
-                    <div class="bench-bars">
-                        <div class="bench-bar bench-bar-graph" style="width:90%">GraphRAG 90%</div>
-                        <div class="bench-bar bench-bar-vector" style="width:0; min-width:60px">Vector 0%</div>
-                    </div>
-                </div>
-                <div class="bench-item">
-                    <div class="bench-label">
-                        <span>단순 의미 검색 (문서 찾기)</span>
-                        <span>비슷 — 그래프 오버헤드만 추가</span>
-                    </div>
-                    <div class="bench-bars">
-                        <div class="bench-bar bench-bar-graph" style="width:75%">GraphRAG ~동등</div>
-                        <div class="bench-bar bench-bar-vector" style="width:75%">Vector ~동등</div>
-                    </div>
-                </div>
+            <div class="insight-box">
+                <strong>먼저 구분할 것:</strong> GraphRAG는 하나의 고정 알고리즘이나 범용 정확도 점수가 아니다. 그래프 구축 방식, 검색 전략, 코퍼스와 질문 세트가 바뀌면 결과도 바뀐다. 아래 표는 보편적 퍼센트가 아니라 <a href="https://arxiv.org/abs/2404.16130" target="_blank" style="color:var(--accent)">원 연구</a>의 문제 설정과 데이터 모델의 특성에서 도출한 선택 기준이다.
             </div>
-
-            <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-bottom:32px;">
-                출처: <a href="https://www.falkordb.com/blog/graphrag-accuracy-diffbot-falkordb/" target="_blank" style="color:var(--accent)">FalkorDB</a>,
-                <a href="https://tianpan.co/blog/2026-04-19-graphrag-vs-vector-rag-architecture-decision" target="_blank" style="color:var(--accent)">TianPan</a>,
-                <a href="https://www.lettria.com/blogpost/vectorrag-vs-graphrag-a-convincing-comparison" target="_blank" style="color:var(--accent)">Lettria</a>
-            </p>
 
             <div class="comparison-table-wrap">
                 <table class="cmp-table">
@@ -289,10 +243,10 @@
                             <td>Graph</td>
                         </tr>
                         <tr>
-                            <td>"지난달 X의 총 매출은?"</td>
-                            <td class="cmp-lose">불가</td>
-                            <td class="cmp-win">적합</td>
-                            <td>Graph</td>
+                            <td>"지난달 X의 정확한 총 매출은?"</td>
+                            <td class="cmp-lose">부적합</td>
+                            <td>생성 답변은 위험</td>
+                            <td class="cmp-win">DB/그래프 직접 쿼리</td>
                         </tr>
                         <tr>
                             <td>"A가 B에게 미친 영향의 경로?"</td>
@@ -311,7 +265,7 @@
             </div>
 
             <div class="insight-box">
-                <strong>80/15/5 법칙:</strong> <a href="https://tianpan.co/blog/2026-04-19-graphrag-vs-vector-rag-architecture-decision" target="_blank" style="color:var(--accent)">2026년 벤치마크 합의</a>에 따르면, 기업 쿼리의 약 80%는 단순 의미 검색(Vector), 15%는 구조화된 추론(Graph), 5%는 완전한 에이전트 처리가 필요하다. 둘 중 하나를 고르는 것이 아니라 <strong>하이브리드 라우터</strong>가 답이다.
+                <strong>운영 원칙:</strong> 고정 비율을 전제로 하지 말고 실제 질문을 의미 검색·관계 탐색·전역 종합·정확 집계로 라벨링하라. 각 유형에 Vector, GraphRAG, 직접 DB 쿼리를 붙여 평가한 뒤 <strong>하이브리드 라우터</strong>의 기준을 정한다.
             </div>
         </div>
     </section>
@@ -343,7 +297,7 @@
                 <div class="tool-card">
                     <span class="tool-badge tool-badge-framework">Framework</span>
                     <h4>Graphiti (by Zep)</h4>
-                    <div class="tool-desc">시간 인식 지식 그래프 프레임워크. AI 에이전트 메모리 특화. Neo4j, FalkorDB, Amazon Neptune 등 다양한 DB 지원. GitHub 45k+ 스타.</div>
+                    <div class="tool-desc">시간 인식 지식 그래프 프레임워크. AI 에이전트 메모리에 특화되어 있으며 Neo4j, FalkorDB, Amazon Neptune 등 여러 DB를 지원한다.</div>
                     <div class="tool-meta">Python · 멀티에이전트 · 실시간</div>
                 </div>
 
@@ -390,13 +344,13 @@
                 <div class="concept-card">
                     <div class="concept-icon" style="background:var(--blue-dim);color:var(--blue)">2</div>
                     <h4>작게 시작하라</h4>
-                    <p>노드 타입 3~7개, 관계 타입 5~15개로 시작. 50개 클래스의 완벽한 온톨로지보다 5개 클래스의 정확한 온톨로지가 낫다. 필요에 따라 점진적으로 확장.</p>
+                    <p>첫 컴피턴시 질문을 답하는 데 필요한 핵심 노드와 관계만으로 시작하라. 클래스 수에 보편적인 정답은 없다. 새 질문이 기존 모델로 표현되지 않을 때 근거를 남기고 점진적으로 확장한다.</p>
                 </div>
 
                 <div class="concept-card">
                     <div class="concept-icon" style="background:var(--purple-dim);color:var(--purple)">3</div>
                     <h4>하이브리드로 가라</h4>
-                    <p>벡터 검색을 버리고 그래프로 갈 필요 없다. 80%의 쿼리는 벡터 검색으로 충분하다. 복잡한 관계 추론이 필요한 15%에 그래프를 쓰고, 나머지는 벡터에 맡겨라.</p>
+                    <p>벡터 검색을 버리고 그래프로 갈 필요는 없다. 의미 검색은 벡터에, 관계 탐색과 전역 종합은 그래프에, 정확 집계는 직접 쿼리에 맡긴다. 실제 질문 분포로 라우팅 기준을 검증하라.</p>
                 </div>
 
                 <div class="concept-card">
@@ -407,7 +361,7 @@
             </div>
 
             <div class="insight-box">
-                <strong>ROI 참고:</strong> <a href="https://medium.com/@claudiubranzan/from-llms-to-knowledge-graphs-building-production-ready-graph-systems-in-2025-2b4aff1ec99a" target="_blank" style="color:var(--accent)">2024~2025년 프로덕션 사례</a>에서 지식 그래프 도입 조직은 300~320% ROI를 달성했다. 단, 이건 데이터가 준비된 조직의 이야기다. 데이터 구조화(<a href="https://desty.github.io/blog/13-ai-ready-data/" target="_blank" style="color:var(--accent)">AI-Ready Data</a>)가 먼저다.
+                <strong>도입 게이트:</strong> ROI는 고정 수치가 아니라 데이터 준비도와 질문 분포에 따라 달라진다. 먼저 Vector RAG 베이스라인을 만들고, 관계형 질문의 정답률·지연·인덱싱 비용을 함께 측정하라. 출처와 엔티티가 정리된 <a href="https://desty.github.io/blog/13-ai-ready-data/" target="_blank" style="color:var(--accent)">AI-Ready Data</a>가 선행 조건이다.
             </div>
         </div>
     </section>
@@ -419,9 +373,9 @@
                 <div class="footer-main">
                     <div class="footer-logo">
                         <span class="nav-logo-icon">O</span>
-                        <span>Ontology & KG Study</span>
+                        <span>Ontology & KG Guide</span>
                     </div>
-                    <p>데이터 구조화의 끝판왕. 데이터에 의미를 부여하고, AI가 진정으로 "이해"하는 지식을 만드는 방법.</p>
+                    <p>개념과 관계를 명시하고, AI 답변이 근거까지 따라갈 수 있는 지식을 만드는 방법.</p>
                 </div>
                 <div class="footer-links">
                     <h4>Prerequisites</h4>
@@ -434,8 +388,8 @@
                     <h4>References</h4>
                     <ul>
                         <li><a href="https://arxiv.org/abs/2511.05991" target="_blank">Ontology Learning & KG Construction (arXiv)</a></li>
-                        <li><a href="https://www.gooddata.ai/blog/from-rag-to-graphrag-knowledge-graphs-ontologies-and-smarter-ai/" target="_blank">GoodData: From RAG to GraphRAG</a></li>
-                        <li><a href="https://medium.com/graph-praxis/graph-rag-in-2026-a-practitioners-guide-to-what-actually-works-dca4962e7517" target="_blank">Graph RAG 2026 실전 가이드</a></li>
+                        <li><a href="https://www.w3.org/TR/owl2-overview/" target="_blank">W3C: OWL 2 Overview</a></li>
+                        <li><a href="https://arxiv.org/abs/2404.16130" target="_blank">Microsoft Research: From Local to Global GraphRAG</a></li>
                     </ul>
                 </div>
                 <div class="footer-links">
@@ -447,8 +401,8 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>Built by <a href="https://desty.github.io/">desty</a>. Last updated: 2026-05-16.</p>
-                <span class="footer-version">v2026.05</span>
+                <p>Built by <a href="https://desty.github.io/">desty</a>. Last updated: 2026-07-19.</p>
+                <span class="footer-version">v2026.07</span>
             </div>
         </div>
     </footer>
